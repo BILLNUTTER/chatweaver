@@ -23,8 +23,9 @@ const json = express.json({ limit: '1mb' });
 app.use('/api', (req, res, next) => (req.method === 'POST' && req.path === '/media' ? next() : json(req, res, next)), (_req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); }, routes);
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
 
-app.use(express.static(clientDir, { index: false, maxAge: config.isProd ? '1h' : 0 }));
-app.get('*', (_req, res) => res.sendFile(path.join(clientDir, 'index.html')));
+// no-cache = browsers revalidate every time, so updates to CSS/JS are picked up immediately
+app.use(express.static(clientDir, { index: false, setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
+app.get('*', (_req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(clientDir, 'index.html')); });
 
 // eslint-disable-next-line no-unused-vars
 app.use((err, _req, res, _next) => {

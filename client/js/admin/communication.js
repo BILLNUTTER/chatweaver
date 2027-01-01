@@ -45,10 +45,9 @@ export function mountNotices(el) {
   const extra = { el: h('div', {}, h('div', { class: 'field' }, h('label', {}, 'Type'), type), h('label', { class: 'row', style: 'margin-bottom:14px' }, replies, 'Allow the user to reply privately')),
     body: () => ({ type: type.value, allow_replies: replies.checked }) };
   const list = h('div', { class: 'card list-card' });
-  mount(el, h('div', { style: 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start' },
+  mount(el, h('div', { class: 'two-col' },
     composer({ endpoint: '/notifications', success: 'Notification delivered', extra }),
     h('div', {}, h('h3', { style: 'margin-bottom:10px' }, 'User replies'), list)));
-  el.firstChild.style.gridTemplateColumns = innerWidth < 1000 ? '1fr' : '1fr 1fr';
   A('/notification-replies').then((r) => mount(list, r.length ? r.map((x) => h('div', { class: 'person', style: 'display:block' }, h('div', { class: 'row' }, h('b', { class: 'grow' }, `${x.recipient_name} @${x.recipient_username}`), h('span', { class: 'xs muted' }, fullDate(x.created_at))),
     h('div', { class: 'xs', style: 'color:var(--brand);margin:2px 0' }, `Re: ${x.notification_title}`), h('p', { style: 'white-space:pre-wrap' }, x.content))) : h('div', { class: 'center' }, 'No replies yet.')));
 }

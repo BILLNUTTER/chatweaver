@@ -22,7 +22,7 @@ export function mountSettings(container) {
   const grid = h('div', { class: 'avatar-grid' });
   const drawAvatars = () => {
     mount(preview, avatar({ ...u, name: f.name.value || u.name, profile_picture: chosen || f.picture.value.trim() || null }, { size: 64 }));
-    mount(grid, AVATAR_IDS.map((id) => h('button', { type: 'button', class: chosen === id ? 'on' : '', 'aria-label': id.slice(7), onclick: () => { chosen = id; f.picture.value = ''; drawAvatars(); } }, avatar({ name: id, profile_picture: id }, { size: 44 }))));
+    mount(grid, AVATAR_IDS.map((id) => h('button', { type: 'button', class: chosen === id ? 'on' : '', 'aria-label': id.slice(7), onclick: () => { chosen = id; f.picture.value = ''; drawAvatars(); } }, avatar({ name: id.slice(7), profile_picture: id }, { size: 44 }))));
   };
   f.picture.oninput = () => { chosen = null; drawAvatars(); };
   drawAvatars();
@@ -52,6 +52,7 @@ export function mountSettings(container) {
     section('Share ChatWeaver', 'Invite friends or share your public profile.', h('div', { class: 'row', style: 'flex-wrap:wrap' },
       h('button', { class: 'btn ghost', onclick: share(`/?invite=${u.username}`, 'Join me on ChatWeaver') }, icon('share', 18), 'Invite a friend'),
       h('button', { class: 'btn ghost', onclick: share(`/u/${u.username}`, `${u.name} on ChatWeaver`) }, icon('user', 18), 'Share my profile'))),
+    section('Session', 'Sign out of ChatWeaver on this device.', h('button', { class: 'btn ghost', onclick: () => { store.token = null; location.assign('/'); } }, icon('logout', 18), 'Sign out')),
     section('Delete account', 'Permanently remove your profile, messages and updates. This cannot be undone.', h('button', { class: 'btn danger', onclick: deleteAccount }, icon('trash', 18), 'Delete my account')))));
 }
 

@@ -17,9 +17,9 @@ export function mountUsers(el) {
 
   async function load() {
     const users = await A(`/users?q=${encodeURIComponent(S.q)}&account_status=${S.status}`);
-    mount(list, users.length ? h('table', { class: 'table' }, h('thead', {}, h('tr', {}, ['User', 'Email', 'Joined', 'Status', ''].map((c) => h('th', {}, c)))),
+    mount(list, users.length ? h('table', { class: 'table' }, h('thead', {}, h('tr', {}, ['User', 'Email', 'Joined', 'Status', ''].map((c, i) => h('th', { class: i === 1 || i === 2 ? 'hide-sm' : '' }, c)))),
       h('tbody', {}, users.map((u) => h('tr', {}, h('td', {}, h('div', { class: 'row' }, avatar(u, { size: 36 }), h('div', {}, h('b', {}, u.name), h('div', { class: 'muted xs' }, `@${u.username}`)))),
-        h('td', { class: 'small' }, u.email), h('td', { class: 'small' }, fullDate(u.created_at)), h('td', {}, h('span', { class: `pill ${u.account_status}` }, u.account_status)),
+        h('td', { class: 'small hide-sm' }, u.email), h('td', { class: 'small hide-sm' }, fullDate(u.created_at)), h('td', {}, h('span', { class: `pill ${u.account_status}` }, u.account_status)),
         h('td', {}, h('button', { class: 'btn sm ghost', onclick: () => open(u.id) }, 'Manage')))))) : h('div', { class: 'center' }, 'No users match your search.'));
   }
 

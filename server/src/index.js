@@ -1,4 +1,6 @@
+
 import 'dotenv/config';
+
 import app from './app.js';
 import { config } from './config.js';
 import { connectDb } from './lib/db.js';
@@ -9,11 +11,12 @@ import { emailEnabled } from './lib/mailer.js';
 try {
   await connectDb();
 } catch (err) {
-console.error(`\n[startup] Could not connect to MongoDB: ${err.message}\n`);
+  console.error(`\n[startup] Could not connect to MongoDB: ${err.message}\n`);
   process.exit(1);
 }
 
 startCleanupJob();
+
 app.listen(config.port, () => {
   console.log(`ChatWeaver running at http://localhost:${config.port}`);
   console.log(`  email:    ${emailEnabled ? 'SMTP enabled' : 'SMTP not configured (codes are printed here)'}`);

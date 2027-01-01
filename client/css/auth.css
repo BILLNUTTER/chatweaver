@@ -20,5 +20,5 @@
 .code-input { text-align: center; font-size: 28px; letter-spacing: .5em; font-weight: 700; }
 .link-btn { border: 0; background: none; color: var(--brand); font-weight: 600; padding: 0; }
 .link-btn:hover { text-decoration: underline; }
-@media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-hero { padding: 28px 24px; } .auth-hero h1 { font-size: 30px; margin: 16px 0 8px; } .hero-points, .auth-hero::after, .auth-hero p.lead { display: none; } }
+@media (max-width: 900px) { .auth { grid-template-columns: 1fr; grid-template-rows: max-content 1fr; align-content: start; } .auth-hero { min-height: max-content; } .auth-panel { align-items: start; padding: 28px 20px 40px; } .auth-hero { padding: 28px 24px; } .auth-hero h1 { font-size: 30px; margin: 16px 0 8px; } .hero-points, .auth-hero::after, .auth-hero p.lead { display: none; } }
 @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }

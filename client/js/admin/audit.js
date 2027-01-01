@@ -18,9 +18,9 @@ export function mountAudit(el) {
     const r = await A(`/audit-logs?${qs}`);
     const p = r.pagination;
     const row = (l) => h('tr', {}, h('td', { class: 'small' }, fullDate(l.created_at)), h('td', {}, h('b', {}, actionLabel(l.action))), h('td', {}, l.admin_username),
-      h('td', { class: 'xs muted' }, l.target_user_id || '-'),
-      h('td', { class: 'xs muted' }, Object.entries(l.details || {}).filter(([, v]) => v != null).map(([k, v]) => `${k}: ${v}`).join(' · ')));
-    const table = h('table', { class: 'table' }, h('thead', {}, h('tr', {}, ['When', 'Action', 'Admin', 'Target', 'Details'].map((c) => h('th', {}, c)))), h('tbody', {}, r.items.map(row)));
+      h('td', { class: 'xs muted hide-sm' }, l.target_user_id || '-'),
+      h('td', { class: 'xs muted hide-sm' }, Object.entries(l.details || {}).filter(([, v]) => v != null).map(([k, v]) => `${k}: ${v}`).join(' · ')));
+    const table = h('table', { class: 'table' }, h('thead', {}, h('tr', {}, ['When', 'Action', 'Admin', 'Target', 'Details'].map((c, i) => h('th', { class: i > 2 ? 'hide-sm' : '' }, c)))), h('tbody', {}, r.items.map(row)));
     const pager = h('div', { class: 'row', style: 'padding:14px 18px;border-top:1px solid var(--line)' },
       h('span', { class: 'muted small grow' }, `Page ${p.page} of ${Math.max(1, p.total_pages)} · ${p.total} records`),
       h('button', { class: 'btn sm ghost', disabled: p.page <= 1, onclick: () => { S.page--; load(); } }, 'Previous'),

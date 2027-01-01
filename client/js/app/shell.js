@@ -68,7 +68,7 @@ function build(root) {
     cleanup?.(); cleanup = null;
     const isSystem = location.pathname.startsWith('/system/');
     el.classList.toggle('wide', section !== 'chats');
-    el.dataset.view = section === 'chats' && !params.id ? 'list' : 'main';
+    el.dataset.view = section !== 'chats' ? 'page' : params.id ? 'chat' : 'list';
 
     if (section === 'chats') {
       if (!listMounted) { listPane.replaceChildren(chatList.el); listMounted = true; }
